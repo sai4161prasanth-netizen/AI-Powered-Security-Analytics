@@ -16,10 +16,13 @@
 
 | Hash | Message | Scope |
 |---|---|---|
-| `c7a2e99` | `feat(objective-2): wire AcademicReportPage with live metrics, correct team data, add nav entry` | Objective 2 |
+| `2cbbd64` | `docs(objective-2): add evidence, build log, deviation notes, updated README` | Documentation |
 | `4780230` | `chore: add pre-existing project baseline (Weeks 1-10 work)` | Baseline |
+| `c7a2e99` | `feat(objective-2): wire AcademicReportPage with live metrics, correct team data, add nav entry` | Objective 2 |
 
-> Commit hash values above are actual hashes produced by `git commit` on 2026-10-30. Verified with `git log --oneline`.
+> Commit hash values are actual hashes confirmed by `git log --oneline` on 2026-10-30.  
+> Note: `2cbbd64` is the docs commit that created this evidence file; it could not self-reference at time of writing.  
+> An additional orphan commit (`a6d33ab`) exists as an IDE session checkpoint — it is not on the `master` branch and is not part of the project's intentional history.
 
 ---
 
@@ -74,8 +77,8 @@ VITE v5.4.21  ready in 10919 ms
 **Status:** ✅ PASSED – 0 build errors, all JSX parsed successfully
 
 ### Test 2 – All Existing Routes Still Work
-**Method:** Vite HMR confirmed no runtime errors were thrown after code changes (task log shows no error output from server).  
-**Status:** ✅ PASSED – no regressions in existing tabs
+**Method:** Vite dev server output observed after all code changes — zero `SyntaxError`, `ENOENT`, or HMR error messages in server log.  
+**Status:** ✅ Inferred PASS – no runtime errors observed in Vite server output; no formal automated regression test executed.
 
 ### Test 3 – Import Resolution
 **Evidence:** Vite resolved all 6 modified/added files without `ENOENT` or `SyntaxError` in the task log.  
@@ -102,6 +105,6 @@ VITE v5.4.21  ready in 10919 ms
 
 | Item | Priority | Notes |
 |---|---|---|
-| Add Vitest unit tests | Medium | No test runner configured; requires `vitest` + `@testing-library/react` setup |
-| Real backend integration | Low / Out of scope | Metrics are computed from synthetic client-side data; real Fabric/Caliper backend not available in this environment |
-| Print-to-PDF browser test | Low | Cannot test `window.print()` in headless mode without Playwright |
+| Add Vitest unit tests | Medium | `vitest` + `@testing-library/react` being added as Week 11 follow-up task |
+| Real backend integration | Low / Out of scope | Metrics are computed from synthetic client-side data; no real Fabric/Caliper backend present or required |
+| Print-to-PDF browser test | Low | `window.print()` cannot be tested headlessly; manual print verification recommended |

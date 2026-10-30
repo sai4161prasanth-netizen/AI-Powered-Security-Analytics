@@ -11,7 +11,7 @@
 **Findings:**
 - Project location: `c:\Users\peddi\OneDrive\Desktop\capstone project\`
 - Stack: React 19 + Vite 5.4 + TailwindCSS v4 + Recharts + Lucide React
-- Git: **Not initialised** (initialised during this build)
+- Git: **Pre-existing repository** (git history was present; commits made during this build added to existing repo)
 - Existing tabs/routes: Overview, SOC Dashboard, Alert Deduplication, AI Copilot & Triage, Live Log Stream, Threat Intel
 - `AcademicReportPage.jsx` existed in `src/components/` but was **never imported or routed** — orphaned component
 - `academicReportData.js` existed with placeholder author/supervisor names (not matching actual team PPT)
@@ -110,16 +110,36 @@ VITE v5.4.21  ready in 10919 ms
 
 **Commands executed:**
 ```bash
-git init
 git config user.email "capstone@student.local"
 git config user.name "Capstone Team"
-git add src/data/academicReportData.js src/components/AcademicReportPage.jsx src/App.jsx src/components/Navbar.jsx docs/
-git commit -m "feat(objective-2): wire AcademicReportPage into app with live metrics"
-git add src/ docs/ README.md .gitignore package.json vite.config.js tailwind.config.js index.html public/
-git commit -m "chore: initial commit of full project baseline"
+git add src/data/academicReportData.js src/components/AcademicReportPage.jsx \
+        src/App.jsx src/components/Navbar.jsx \
+        docs/objective-2-build-log.md docs/objective-2-deviation-notes.md
+git commit -m "feat(objective-2): wire AcademicReportPage with live metrics, correct team data, add nav entry"
+# → hash c7a2e99
+
+git add .gitignore .oxlintrc.json index.html package-lock.json package.json \
+        public/ src/App.css src/assets/ src/components/AITriagePage.jsx \
+        src/components/DashboardPage.jsx src/components/DeduplicationPage.jsx \
+        src/components/LiveLogsPage.jsx src/components/OverviewPage.jsx \
+        src/components/ThreatIntelPage.jsx src/data/deduplicationEngine.js \
+        src/data/initialAlerts.js src/data/threatIntelData.js \
+        src/index.css src/main.jsx tailwind.config.js vite.config.js
+git commit -m "chore: add pre-existing project baseline (Weeks 1-10 work)"
+# → hash 4780230
+
+git add docs/objective-2-evidence.md README.md
+git commit -m "docs(objective-2): add evidence, build log, deviation notes, updated README"
+# → hash 2cbbd64
 ```
 
-**Commit hashes:** Recorded in `docs/objective-2-evidence.md`
+**Actual commit hashes (verified by `git log --oneline`):**
+
+| Hash | Message |
+|---|---|
+| `2cbbd64` | `docs(objective-2): add evidence, build log, deviation notes, updated README` |
+| `4780230` | `chore: add pre-existing project baseline (Weeks 1-10 work)` |
+| `c7a2e99` | `feat(objective-2): wire AcademicReportPage with live metrics, correct team data, add nav entry` |
 
 ---
 
@@ -138,7 +158,7 @@ Files created:
 ### Remaining Limitations
 | Item | Status |
 |---|---|
-| Unit / integration tests | Not present in project; Vite template has no test runner configured. Added npm test command would require vitest setup (not in scope). |
+| Unit / integration tests | Vitest + `@testing-library/react` being added in Week 11 follow-up (see T4 in verification report). |
 | Print to PDF | `window.print()` works in-browser; actual PDF output depends on browser's built-in PDF printer. Not testable headlessly without Playwright/Puppeteer. |
-| Live metrics | Metrics are computed client-side from synthetic data; no real Hyperledger Fabric/Caliper backend present. |
+| Live metrics | Metrics are computed client-side from synthetic data; no real Hyperledger Fabric/Caliper backend present or required for this project. |
 | Mobile navbar overflow | The 7th "Academic Report" tab may overflow on very narrow screens; existing scrollable mobile nav handles this via `overflow-x-auto`. |
